@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T17:26",
+ "updated": "2026-12-02T15:48",
  "sources": [
   "기업마당",
   "NIPA",
@@ -7,8 +7,44 @@
  ],
  "items": [
   {
+   "agency": "서울창업허브 창동 운영 (주)오픈놀",
+   "checked": "2026-12-02",
+   "deadline": "2026-12-17",
+   "deadline_note": "",
+   "field": "시설ㆍ공간ㆍ보육",
+   "first_seen": "2026-12-02",
+   "ministry": "",
+   "note": "서울창업허브 창동 주최 AI 트랜스포메이션 전략 세미나 참가자 모집 (12/17 마감)",
+   "period": "11/25 ~ 12/17",
+   "posted": "2026-12-02",
+   "rank": 5,
+   "relevant": true,
+   "source": "K-Startup",
+   "title": "2026 AI 솔루션 세미나 - AI 트랜스포메이션 전략",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do",
+   "id": "ks-ai-solution-seminar"
+  },
+  {
+   "agency": "창업진흥원",
+   "checked": "2026-12-02",
+   "deadline": "2026-12-23",
+   "deadline_note": "",
+   "field": "사업화",
+   "first_seen": "2026-12-02",
+   "ministry": "",
+   "note": "창업진흥원 2027년 창업중심대학 신규 주관기관 모집 (12/23 마감)",
+   "period": "12/2 ~ 12/23",
+   "posted": "2026-12-02",
+   "rank": 1,
+   "relevant": false,
+   "source": "K-Startup",
+   "title": "2027년 창업중심대학 신규 주관기관 모집공고",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do",
+   "id": "ks-startup-univ-2027"
+  },
+  {
    "agency": "마포청년창업취업지원센터 나루 2026",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "deadline": "2026-12-08",
    "deadline_note": "",
    "field": "행사ㆍ네트워크",
@@ -26,7 +62,7 @@
   },
   {
    "agency": "(재)경기도경제과학진흥원",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "deadline": "2027-01-03",
    "deadline_note": "",
    "field": "시설ㆍ공간ㆍ보육",
@@ -44,7 +80,7 @@
   },
   {
    "agency": "광운대학교산학협력단",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "deadline": "2026-12-11",
    "deadline_note": "",
    "field": "시설·공간·보육",
@@ -62,7 +98,7 @@
   },
   {
    "agency": "충북테크노파크",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "deadline": "2026-12-31",
    "deadline_note": "",
    "field": "시설·공간·보육",
@@ -80,7 +116,7 @@
   },
   {
    "agency": "마을·청년 공유 플랫폼 중원유스센터(중원청소년수련관)",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "deadline": "2026-12-11",
    "deadline_note": "",
    "field": "사업화",
@@ -98,7 +134,7 @@
   },
   {
    "agency": "씨엔티테크(주)",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "deadline": "2026-12-14",
    "deadline_note": "",
    "field": "사업화",
@@ -116,7 +152,7 @@
   },
   {
    "agency": "한국외국어대학교연구산학협력단",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "deadline": "2026-12-06",
    "deadline_note": "",
    "field": "시설ㆍ공간ㆍ보육",
@@ -134,7 +170,7 @@
   },
   {
    "agency": "부산대학교병원",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "deadline": "2026-12-11",
    "deadline_note": "",
    "field": "멘토링ㆍ컨설팅ㆍ교육",
@@ -152,7 +188,7 @@
   },
   {
    "agency": "대구디지털혁신진흥원",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "deadline": "2026-12-09",
    "deadline_note": "",
    "field": "시설·공간·보육",
@@ -170,7 +206,7 @@
   },
   {
    "agency": "창업진흥원",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "deadline": "2026-12-07",
    "deadline_note": "",
    "field": "멘토링·컨설팅·교육",
@@ -476,7 +512,7 @@
   },
   {
    "agency": "창업진흥원",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "deadline": "2026-12-28",
    "deadline_note": "",
    "field": "글로벌",
@@ -871,24 +907,6 @@
    "id": "ks-mapo-ir-pitchdeck"
   },
   {
-   "agency": "정보통신산업진흥원(NIPA)",
-   "checked": "2026-12-01",
-   "deadline": "2026-11-24T15:00",
-   "deadline_note": "",
-   "field": "인프라",
-   "first_seen": "2026-11-20",
-   "ministry": "",
-   "note": "AI컴퓨팅자원 활용기반 강화사업(첨단 GPU 활용 지원) 베타서비스 참여자 모집, 11/24 15:00 접수 종료",
-   "period": "11/19 11:00 ~ 11/24 15:00",
-   "posted": "2026-11-19",
-   "rank": 1,
-   "relevant": true,
-   "source": "NIPA",
-   "title": "「첨단 GPU 활용 지원 사업」베타서비스 참여자 모집 공고",
-   "url": "https://www.nipa.kr/home/2-2/17006",
-   "id": "nipa-17006"
-  },
-  {
    "agency": "광운대학교산학협력단",
    "checked": "2026-11-23",
    "deadline": "2026-11-27",
@@ -905,24 +923,6 @@
    "title": "예비, 초기 창업자가 반드시 알아야 할 스타트업 마케팅 방법론 - 제11차 DDM 벤처스타트업 아카데미",
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do",
    "id": "ks-ddm-marketing-11"
-  },
-  {
-   "agency": "창업진흥원",
-   "checked": "2026-11-23",
-   "deadline": "2026-11-24",
-   "deadline_note": "",
-   "field": "멘토링ㆍ컨설팅ㆍ교육",
-   "first_seen": "2026-11-20",
-   "ministry": "",
-   "note": "대전 팁스타운 제3차 팁스아카데미(오픈이노베이션) 참가자 모집",
-   "period": "11/19 ~ 11/24",
-   "posted": "2026-11-18",
-   "rank": 18,
-   "relevant": false,
-   "source": "K-Startup",
-   "title": "대전 팁스타운 26년 제3차 팁스아카데미 : 스타트업의 새로운 기회, 오픈이노베이션",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do",
-   "id": "ks-daejeon-tips-academy-3"
   },
   {
    "agency": "한국토지주택공사 경기남부지역본부",
