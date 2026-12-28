@@ -207,6 +207,12 @@ h2{font-family:var(--f-display);font-size:17.5px;font-weight:700;margin:0;letter
 .empty{padding:22px 16px;color:var(--muted);font-size:13px}
 .note{font-size:12px;color:var(--muted);padding:10px 16px;border-top:1px solid var(--line)}
 
+/* 입찰 탭: 나라장터 / 대학 */
+.btabs{display:flex;gap:8px;margin-bottom:-6px}
+.btabs button{flex:1 1 0;min-width:0;min-height:46px;border:0;border-radius:14px;background:var(--sheet);box-shadow:var(--shadow);font-weight:600;font-size:15px;color:var(--muted);cursor:pointer}
+.btabs button[aria-selected="true"]{background:var(--brand);color:var(--on-brand)}
+.btabs small{font-weight:500;font-size:12.5px;margin-left:5px}
+
 /* 일정 */
 .side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:18px}
 .cal-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px}
@@ -298,7 +304,20 @@ form.add input,form.add select{border:1px solid var(--line);background:var(--pap
         <div class="note">신청기간·자격은 반드시 원문 공고에서 다시 확인하세요. ☆를 누르면 마감일이 오른쪽 일정에 표시됩니다.</div>
       </section>
 
-      <section class="panel" aria-labelledby="h-bid">
+      <div class="btabs" role="tablist" aria-label="입찰공고 구분">
+        <button type="button" role="tab" id="tabBid" aria-controls="secBid" aria-selected="true">나라장터 입찰<small id="tabBidN"></small></button>
+        <button type="button" role="tab" id="tabUniv" aria-controls="secUniv" aria-selected="false">대학 입찰<small id="tabUnivN"></small></button>
+      </div>
+      <section class="panel" id="secUniv" role="tabpanel" aria-labelledby="tabUniv" hidden>
+        <div class="ph"><h2>대학 입찰공고</h2><span class="meta" id="uMeta">불러오는 중</span></div>
+        <div class="tools">
+          <div id="uChips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+          <input class="search" id="uSearch" type="search" placeholder="대학명·공고명 검색" aria-label="대학 입찰공고 검색">
+        </div>
+        <ul class="list" id="uList"></ul>
+        <div class="note">이비즈포유 대학 용역 공고와 대학 게시판 공고입니다. 참가신청·서류·입찰 중 가장 빠른 마감을 기준으로 D-day를 계산합니다. "견적"은 입찰마감만 있는 공고로, 2천만 원 이하로 확정된 것은 아닙니다. 예산은 이비즈포유 로그인 후 확인하세요.</div>
+      </section>
+      <section class="panel" id="secBid" role="tabpanel" aria-labelledby="h-bid">
         <div class="ph"><h2 id="h-bid">나라장터 용역 입찰공고</h2><span class="meta" id="bMetaTxt">키워드 검색 적용 용역 입찰</span></div>
         <div class="tools">
           <div id="bChips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
@@ -1440,6 +1459,7 @@ function renderLists(){
   let bl=feed.bids.filter(it=>kwGroups(it).length&&(bCat==="전체"||kwGroups(it).includes(bCat))&&(!bq||(it.title+it.org).includes(bq))&&!(dleft(it.end)<0)&&(!$("bMine").checked||mine(it))&&verdictOk(it));
   bl.sort((a,b)=>sortKey(a)-sortKey(b));
   $("bList").innerHTML=bl.length?bl.map(it=>rowHtml(it,"b")).join(""):`<li class="empty">조건에 맞는 입찰공고가 없습니다.</li>`;
+  renderUniv();
   document.querySelectorAll(".star").forEach(btn=>btn.onclick=()=>toggleStar(btn.dataset.id));
   bindGng();renderGngMeta();
 }
@@ -1493,6 +1513,39 @@ function verdictOk(it){
   const v=$("bVerdict").value;if(!v)return true;const a=assess[it.id],d=decisions[it.id];
   if(v==="wait")return !!a&&!(d&&d.d);if(v==="mine")return !!(d&&d.d==="Go");return !!a&&a.verdict===v;
 }
+/* 대학 입찰 탭 (desk-univ.json) */
+const UCATS=["우리 분야","2천만 원 이하·견적","전체","지난 공고"];
+let univ={items:[]}, uCat=UCATS[0];
+const uts=s=>s?Date.parse(s+":00+09:00"):Infinity, umd=s=>s.slice(5,10).replace("-",".")+" "+s.slice(11);
+function loadUniv(o){univ=o;univ.items.forEach(x=>{const f=[["참가신청",x.j],["서류등록",x.d],["입찰",x.b]].filter(r=>r[1]).sort((a,b)=>uts(a[1])-uts(b[1]))[0];
+  x.first=f?f[1]:"";x.lab=f?(x.d===x.b&&f[1]===x.b?"입찰":f[0]):"";x.at=uts(x.first);x.end=x.first?x.first.slice(0,10):null;x.title=x.u+" "+x.t;x.url=x.l;x.quote=x.src==="이비즈포유"&&!x.j&&!x.s&&!x.d})}
+function renderUniv(){
+  const now=Date.now(),live=univ.items.filter(x=>x.at>now),q=$("uSearch").value.trim().toLowerCase();
+  chips($("uChips"),UCATS,uCat,c=>uCat=c);
+  $("tabBidN").textContent=feed.bids.filter(it=>!(dleft(it.end)<0)).length+"건";
+  $("tabUnivN").textContent=live.filter(x=>x.at<Infinity).length+"건";
+  if(univ.collectedAt)$("uMeta").textContent="우리 분야 "+live.filter(x=>x.f>0&&x.at<Infinity).length+"건 · 수집 "+umd(univ.collectedAt)+(univ.ok?"":" · 일부 수집 실패")+(now-uts(univ.collectedAt)>4*864e5?" · 갱신이 늦어지고 있음":"");
+  const L=univ.items.filter(x=>(uCat==="지난 공고"?x.at<=now:x.at>now&&(uCat==="전체"||(uCat==="우리 분야"?x.f>0:x.quote||x.sm)))&&(!q||x.title.toLowerCase().includes(q)));
+  L.sort((a,b)=>a.at===b.at?b.f-a.f:(a.at-b.at)*(uCat==="지난 공고"?-1:1));
+  const day=univ.collectedAt?univ.collectedAt.slice(0,10):"";
+  $("uList").innerHTML=L.length?L.map(x=>{
+    const n=dleft(x.end),past=x.at<=now,on=stars.has(x.id);
+    const cls=past?"done":x.at===Infinity?"always":n<=7?"crit":n<=14?"soon":"open";
+    const times=[["참가신청",x.j],["현장설명",x.s],["서류등록",x.d],["입찰",x.b]].filter(r=>r[1]);
+    return `<li class="row${past?" is-done":""}"><div class="dd ${cls}">${past?"마감":x.at===Infinity?"확인":n===0?"D-day":"D-"+n}<small>${x.first?esc(umd(x.first)):"마감 미확인"}</small></div>
+    <div style="min-width:0"><span class="rg metro">${esc(x.u)}</span><a class="ttl" href="${esc(x.l)}" target="_blank" rel="noopener">${esc(x.t)}</a>
+      <div class="info"><span>예산 ${esc(x.a||(x.src==="이비즈포유"?"로그인 후 확인":"미확인"))}</span>${times.every(r=>r[1]===x.first)?(x.lab?`<span>${x.lab}마감</span>`:""):times.map(r=>`<span class="num">${r[0]} ${esc(umd(r[1]))}</span>`).join("")}<span>${esc(x.src)}</span></div>
+      ${x.n?`<div class="info">${esc(x.n)}</div>`:""}
+      <div class="tags">${x.f===2?'<span class="tag kw">우선</span>':""}${x.f<0?'<span class="tag">지역 제한</span>':""}${x.c?`<span class="tag kw">${esc(x.c)}</span>`:""}${x.quote?'<span class="tag">견적</span>':""}${x.sm?'<span class="tag">2천만 원 이하</span>':""}${x.re?'<span class="tag">재공고</span>':""}${x.seen===day&&day!=="2026-12-28"?'<span class="tag kw">새 공고</span>':""}</div></div>
+    <button class="star" type="button" data-id="${esc(x.id)}" aria-pressed="${on}" aria-label="관심 공고 ${on?"해제":"지정"}" title="관심 공고(마감일을 일정에 표시)">${starSvg}</button></li>`}).join(""):`<li class="empty">조건에 맞는 대학 공고가 없습니다.</li>`;
+}
+function showTab(u){$("secUniv").hidden=!u;$("secBid").hidden=u;$("tabUniv").setAttribute("aria-selected",u);$("tabBid").setAttribute("aria-selected",!u)}
+$("tabBid").onclick=()=>{showTab(false);history.replaceState(null,"",location.pathname)};
+$("tabUniv").onclick=()=>{showTab(true);history.replaceState(null,"","#univ")};
+$("uSearch").oninput=renderLists;
+if(location.hash==="#univ")showTab(true);
+fetch("desk-univ.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(o=>{loadUniv(o);render();if(location.hash==="#univ")$("tabUniv").scrollIntoView()}).catch(()=>{$("uMeta").textContent="대학 공고를 불러오지 못했습니다"});
+
 function renderGngMeta(){
   const ids=feed.bids.filter(it=>!(dleft(it.end)<0)&&assess[it.id]).map(it=>it.id);
   const has=ids.length>0;$("bVerWrap").hidden=!has;$("gLegend").hidden=!has;
@@ -1519,7 +1572,7 @@ function renderStrip(){
 
 /* 일정: 내 일정 + 관심 공고 마감일 */
 function allItems(){
-  const dl=[...feed.grants,...feed.bids].filter(it=>stars.has(it.id)&&it.end).map(it=>({id:"dl-"+it.id,date:it.end,time:"",title:it.title,kind:(String(it.id).startsWith("g")?"지원사업 마감":"입찰 마감"),dl:true,url:it.url}));
+  const dl=[...feed.grants,...feed.bids,...univ.items].filter(it=>stars.has(it.id)&&it.end).map(it=>({id:"dl-"+it.id,date:it.end,time:"",title:it.title,kind:(String(it.id).startsWith("g")?"지원사업 마감":"입찰 마감"),dl:true,url:it.url}));
   return [...events.map(e=>({...e,dl:false})),...dl].sort((a,b)=>(a.date+(a.time||"99")).localeCompare(b.date+(b.time||"99")));
 }
 let viewY=TODAY.getFullYear(), viewM=TODAY.getMonth(), sel=ymd(TODAY);
