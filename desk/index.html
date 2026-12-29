@@ -315,7 +315,7 @@ form.add input,form.add select{border:1px solid var(--line);background:var(--pap
           <input class="search" id="uSearch" type="search" placeholder="대학명·공고명 검색" aria-label="대학 입찰공고 검색">
         </div>
         <ul class="list" id="uList"></ul>
-        <div class="note">이비즈포유, 대학 게시판, 나라장터의 대학 용역 공고입니다. 참가신청·서류·입찰 중 가장 빠른 마감을 기준으로 D-day를 계산합니다. "견적"은 입찰마감만 있는 공고로, 2천만 원 이하로 확정된 것은 아닙니다. 예산은 이비즈포유 로그인 후 확인하세요.</div>
+        <div class="note">이비즈포유, 대학 게시판, 나라장터의 대학 용역 공고입니다. 참가신청·서류·입찰 중 가장 빠른 마감을 기준으로 D-day를 계산합니다. "견적"은 입찰마감만 있는 공고로, 2천만 원 이하로 확정된 것은 아닙니다. 예산은 이비즈포유 로그인 후 확인하세요. "이비즈포유에 없는 공고"는 대학 자체 게시판과 나라장터에서 찾은 것이며, 2천만 원 이하로 확인된 공고가 먼저 나옵니다.</div>
       </section>
       <section class="panel" id="secBid" role="tabpanel" aria-labelledby="h-bid">
         <div class="ph"><h2 id="h-bid">나라장터 용역 입찰공고</h2><span class="meta" id="bMetaTxt">키워드 검색 적용 용역 입찰</span></div>
@@ -1514,7 +1514,7 @@ function verdictOk(it){
   if(v==="wait")return !!a&&!(d&&d.d);if(v==="mine")return !!(d&&d.d==="Go");return !!a&&a.verdict===v;
 }
 /* 대학 입찰 탭 (desk-univ.json) */
-const UCATS=["우리 분야","2천만 원 이하·견적","전체","지난 공고"];
+const UCATS=["우리 분야","이비즈포유에 없는 공고","2천만 원 이하·견적","전체","지난 공고"];
 let univ={items:[]}, uCat=UCATS[0];
 const uts=s=>s?Date.parse(s+":00+09:00"):Infinity, umd=s=>s.slice(5,10).replace("-",".")+" "+s.slice(11);
 function loadUniv(o){univ=o;univ.items.forEach(x=>{const f=[["참가신청",x.j],["서류등록",x.d],["입찰",x.b]].filter(r=>r[1]).sort((a,b)=>uts(a[1])-uts(b[1]))[0];
@@ -1525,8 +1525,8 @@ function renderUniv(){
   $("tabBidN").textContent=feed.bids.filter(it=>!(dleft(it.end)<0)).length+"건";
   $("tabUnivN").textContent=live.filter(x=>x.at<Infinity).length+"건";
   if(univ.collectedAt)$("uMeta").textContent="우리 분야 "+live.filter(x=>x.f>0&&x.at<Infinity).length+"건 · 수집 "+umd(univ.collectedAt)+(univ.ok?"":" · 일부 수집 실패")+(now-uts(univ.collectedAt)>4*864e5?" · 갱신이 늦어지고 있음":"");
-  const L=univ.items.filter(x=>(uCat==="지난 공고"?x.at<=now:x.at>now&&(uCat==="전체"||(uCat==="우리 분야"?x.f>0:x.quote||x.sm)))&&(!q||x.title.toLowerCase().includes(q)));
-  L.sort((a,b)=>a.at===b.at?b.f-a.f:(a.at-b.at)*(uCat==="지난 공고"?-1:1));
+  const L=univ.items.filter(x=>(uCat==="지난 공고"?x.at<=now:x.at>now&&(uCat==="전체"||(uCat==="우리 분야"?x.f>0:uCat==="이비즈포유에 없는 공고"?x.src!=="이비즈포유":x.quote||x.sm)))&&(!q||x.title.toLowerCase().includes(q)));
+  if(uCat==="이비즈포유에 없는 공고")L.sort((a,b)=>(b.sm||0)-(a.sm||0)||(a.at===b.at?0:a.at-b.at));else L.sort((a,b)=>a.at===b.at?b.f-a.f:(a.at-b.at)*(uCat==="지난 공고"?-1:1));
   const day=univ.collectedAt?univ.collectedAt.slice(0,10):"";
   $("uList").innerHTML=L.length?L.map(x=>{
     const n=dleft(x.end),past=x.at<=now,on=stars.has(x.id);
